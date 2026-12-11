@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -45,160 +44,124 @@ st.set_page_config(
 # Apply custom CSS for enhanced visual styling
 st.markdown("""
 <style>
-    /* Import Google Fonts */
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-    
-    /* Global font styling */
-    html, body, [class*="css"] {
-        font-family: 'Inter', sans-serif;
-    }
-    
-    /* Styling for the main header of the dashboard */
-    .main-header {
-        font-size: 3.5rem;
-        font-weight: 700;
-        text-align: center;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        margin-bottom: 2rem;
-        text-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    }
-    
-    /* Enhanced metric cards with glassmorphism effect */
-    .metric-card {
-        background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255,255,255,0.18);
-        padding: 1.5rem;
-        border-radius: 20px;
-        color: white;
-        text-align: center;
-        margin: 0.5rem 0;
-        box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
-        transition: all 0.3s ease;
-        background-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    }
-    
-    .metric-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 12px 40px rgba(31, 38, 135, 0.5);
-    }
-    
-    /* Enhanced sentiment cards */
-    .sentiment-positive {
-        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-        box-shadow: 0 8px 32px rgba(17, 153, 142, 0.3);
-    }
-    
-    .sentiment-negative {
-        background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
-        box-shadow: 0 8px 32px rgba(255, 65, 108, 0.3);
-    }
-    
-    .sentiment-neutral {
-        background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
-        color: #333;
-        box-shadow: 0 8px 32px rgba(255, 236, 210, 0.3);
-    }
-    
-    /* Enhanced section headers */
-    .section-header {
-        font-size: 2rem;
-        font-weight: 600;
-        color: #2d3748;
-        margin: 2rem 0 1rem 0;
-        padding-bottom: 0.5rem;
-        border-bottom: 3px solid;
-        border-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%) 1;
-    }
-    
-    /* Custom card container */
-    .custom-card {
-        background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
-        border-radius: 15px;
-        padding: 2rem;
-        margin: 1rem 0;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-        border: 1px solid rgba(255,255,255,0.2);
-    }
-    
-    /* Enhanced dataframe styling */
-    .dataframe {
-        border-radius: 10px;
-        overflow: hidden;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    }
-    
-    /* Sidebar styling */
-    .css-1d391kg {
-        background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
-    }
-    
-    /* Button styling */
-    .stButton > button {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        border: none;
-        border-radius: 25px;
-        padding: 0.75rem 2rem;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
-    }
-    
-    .stButton > button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
-    }
-    
-    /* Raw data section styling */
-    .raw-data-header {
-        background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
-        color: white;
-        padding: 1rem;
-        border-radius: 10px 10px 0 0;
-        font-size: 1.5rem;
-        font-weight: 600;
-        text-align: center;
-    }
-    
-    .filter-container {
-        background: rgba(66, 153, 225, 0.05);
-        border: 1px solid rgba(66, 153, 225, 0.1);
-        border-radius: 10px;
-        padding: 1.5rem;
-        margin: 1rem 0;
-    }
-    
-    /* Animation keyframes */
-    @keyframes fadeInUp {
-        from {
-            opacity: 0;
-            transform: translateY(30px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-    
-    .fade-in {
-        animation: fadeInUp 0.8s ease-out;
-    }
-    
-    /* Chart container styling */
-    .chart-container {
-        position: relative;
-        width: 100%;
-        margin: 1rem 0;
-        padding: 1rem;
-        background: rgba(255,255,255,0.8);
-        border-radius: 15px;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-    }
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+html, body, [class*="css"], .stApp { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+/* Animated aurora background */
+.stApp {
+    background: radial-gradient(1200px 600px at 10% -10%, rgba(124,58,237,0.25), transparent 60%),
+                radial-gradient(900px 500px at 100% 0%, rgba(6,182,212,0.18), transparent 60%),
+                radial-gradient(800px 600px at 50% 120%, rgba(236,72,153,0.15), transparent 60%),
+                #0b0b14;
+    background-attachment: fixed;
+}
+[data-testid="stSidebar"] {
+    background: rgba(17,17,30,0.75) !important;
+    backdrop-filter: blur(16px);
+    border-right: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Animated gradient header */
+.main-header {
+    font-size: 3.2rem; font-weight: 800; text-align: center; letter-spacing: -1px;
+    background: linear-gradient(90deg, #a78bfa, #22d3ee, #f472b6, #a78bfa);
+    background-size: 300% 100%;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: gradientFlow 6s ease infinite, fadeInUp 0.8s ease-out;
+    margin-bottom: 0.2rem;
+}
+.sub-header { text-align:center; color:#94a3b8; font-size:1rem; margin-bottom:2rem;
+    animation: fadeInUp 1s ease-out; }
+.live-dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:#22c55e;
+    margin-right:8px; box-shadow:0 0 0 0 rgba(34,197,94,.7); animation: pulse 1.8s infinite; }
+
+/* Glass metric cards with animated border glow */
+.metric-card {
+    position: relative; overflow: hidden;
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 1.4rem 1rem; border-radius: 18px; color: #f1f5f9; text-align: center;
+    margin: 0.5rem 0; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s;
+    animation: fadeInUp 0.7s ease-out both;
+}
+.metric-card::before {
+    content:""; position:absolute; inset:0; border-radius:18px; padding:1px;
+    background: linear-gradient(120deg, #7c3aed, #06b6d4, #ec4899, #7c3aed);
+    background-size: 300% 300%; animation: gradientFlow 5s linear infinite;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; opacity:.55;
+}
+.metric-card::after {  /* shimmer sweep */
+    content:""; position:absolute; top:0; left:-120%; width:60%; height:100%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.08), transparent);
+    animation: shimmer 4s ease-in-out infinite;
+}
+.metric-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 18px 40px rgba(124,58,237,0.35); }
+.metric-card h3 { font-size: .85rem; font-weight:600; color:#94a3b8; text-transform:uppercase; letter-spacing:1px; margin:0 0 .4rem 0; }
+.metric-card h2 { font-size: 2rem; font-weight:800; margin:0; color:#fff; }
+
+.sentiment-positive { background: linear-gradient(135deg, rgba(16,185,129,.25), rgba(16,185,129,.05)); }
+.sentiment-negative { background: linear-gradient(135deg, rgba(244,63,94,.25), rgba(244,63,94,.05)); }
+.sentiment-neutral  { background: linear-gradient(135deg, rgba(245,158,11,.22), rgba(245,158,11,.05)); }
+
+/* Section headers */
+.section-header {
+    font-size: 1.5rem; font-weight: 700; color: #e2e8f0; margin: 2rem 0 1rem 0;
+    padding-left: .8rem; border-left: 4px solid; border-image: linear-gradient(#7c3aed, #06b6d4) 1;
+    animation: slideIn .6s ease-out both;
+}
+.text-slate-600, .text-gray-600 { color:#94a3b8 !important; }
+
+/* Buttons */
+.stButton > button, .stDownloadButton > button {
+    background: linear-gradient(135deg, #7c3aed, #06b6d4); color: white; border: none;
+    border-radius: 999px; padding: .6rem 1.6rem; font-weight: 600;
+    background-size: 200% 200%; transition: all .3s ease; box-shadow: 0 6px 20px rgba(124,58,237,.35);
+}
+.stButton > button:hover, .stDownloadButton > button:hover {
+    transform: translateY(-2px); background-position: 100% 0; box-shadow: 0 10px 28px rgba(6,182,212,.45);
+}
+
+/* Native st.metric as glass tiles */
+[data-testid="stMetric"] {
+    background: rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
+    border-radius:16px; padding: 1rem 1.2rem; transition: transform .3s; animation: fadeInUp .7s ease-out both;
+}
+[data-testid="stMetric"]:hover { transform: translateY(-4px); }
+
+/* Charts & tables */
+[data-testid="stPlotlyChart"], [data-testid="stDataFrame"] {
+    background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06);
+    border-radius:16px; padding:.5rem; animation: fadeInUp .8s ease-out both;
+}
+
+.raw-data-header {
+    background: linear-gradient(90deg, #7c3aed, #06b6d4, #ec4899); background-size: 300% 100%;
+    animation: gradientFlow 6s ease infinite; color: white; padding: 1rem; border-radius: 14px;
+    font-size: 1.4rem; font-weight: 700; text-align: center;
+}
+.filter-container { background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); border-radius:14px; padding:1.2rem; margin:1rem 0; }
+.footer { text-align:center; margin-top:50px; padding:20px; border-radius:16px;
+    background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); color:#94a3b8; }
+
+@keyframes gradientFlow { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+@keyframes fadeInUp { from{opacity:0; transform:translateY(24px)} to{opacity:1; transform:translateY(0)} }
+@keyframes slideIn { from{opacity:0; transform:translateX(-20px)} to{opacity:1; transform:translateX(0)} }
+@keyframes shimmer { 0%{left:-120%} 60%,100%{left:140%} }
+@keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(34,197,94,.7)} 70%{box-shadow:0 0 0 10px rgba(34,197,94,0)} 100%{box-shadow:0 0 0 0 rgba(34,197,94,0)} }
+.fade-in { animation: fadeInUp 0.8s ease-out both; }
 </style>
 """, unsafe_allow_html=True)
+
+# Dark, transparent Plotly theme for all charts
+import plotly.io as pio
+pio.templates["pulse"] = go.layout.Template(pio.templates["plotly_dark"])
+pio.templates["pulse"].layout.update(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+    font=dict(family="Plus Jakarta Sans", color="#cbd5e1"),
+    colorway=["#a78bfa", "#22d3ee", "#f472b6", "#34d399", "#fbbf24", "#60a5fa"])
+pio.templates.default = "pulse"
+px.defaults.template = "pulse"
 
 # --- Global Color Maps for Consistent Sentiment Visualization ---
 # Detailed map for 5 sentiment buckets
@@ -279,7 +242,7 @@ def load_and_process_data(file_path):
     """
     Loads a CSV file from the given path and preprocesses the data.
     """
-    df = pd.read_csv("sentiment_18nov_.csv")
+    df = pd.read_csv(file_path, low_memory=False)
     
     
     df.columns = df.columns.str.strip()
@@ -295,7 +258,7 @@ def load_and_process_data(file_path):
     
     if timestamp_col:
         df['timestamp'] = pd.to_datetime(df[timestamp_col], errors='coerce')
-        st.success(f"✅ Found timestamp column: '{timestamp_col}' - Time filtering enabled!")
+        pass  # timestamp column found
     else:
         st.warning("No timestamp column found. Time-series analysis will be limited.")
         df['timestamp'] = pd.NaT 
@@ -810,7 +773,7 @@ def create_playstore_view(df):
     """
     Generates the PlayStore-specific dashboard view with key metrics and visualizations.
     """
-    playstore_df = df[df['source'].str.contains('play_store', case=False, na=False)]
+    playstore_df = df[df['source'].str.contains('play_store', case=False, na=False)].copy()
     
     create_common_sections(playstore_df, "📱 PlayStore Feedback Analysis", "Dive deep into customer sentiment from PlayStore reviews. Understand ratings distribution, detailed sentiment buckets, and identify recent negative feedback for immediate action.")
 
@@ -849,7 +812,7 @@ def create_trip_feedback_view(df):
     """
     Generates the Trip Feedback-specific dashboard view with key metrics and visualizations.
     """
-    trip_df = df[df['source'].str.contains('trip', case=False, na=False)]
+    trip_df = df[df['source'].str.contains('trip', case=False, na=False)].copy()
     
     create_common_sections(trip_df, "🚗 Trip Feedback Analysis", "Analyze customer feedback specifically related to trip or service experiences. See satisfaction trends, common issues, and rating correlations.")
 
@@ -874,7 +837,7 @@ def create_escalation_view(df):
     """
     Generates the Escalation-specific dashboard view with key metrics and visualizations.
     """
-    escalation_df = df[df['source'].str.contains('Escalation', case=False, na=False)]
+    escalation_df = df[df['source'].str.contains('Escalation', case=False, na=False)].copy()
     
     create_common_sections(escalation_df, "🚨 Escalation Analysis", "Focus on critical feedback and escalated cases. Understand severity distribution, track escalation trends, and prioritize immediate actions.")
 
@@ -1161,11 +1124,20 @@ def create_raw_data_view(df):
 # --- Main App Logic ---
 def main_app():
     # Updated dashboard title
-    st.markdown('<h1 class="main-header fade-in">📊 PulsePoint - Voice of the Customer</h1>', unsafe_allow_html=True)
+    st.markdown('<h1 class="main-header">PulsePoint · Voice of the Customer</h1>', unsafe_allow_html=True)
+    st.markdown('<div class="sub-header"><span class="live-dot"></span>Real-time customer sentiment intelligence</div>', unsafe_allow_html=True)
+
+    # Load data first so the date filter can default to the data's actual range (FIX)
+    csv_file_path = "sentiment_18nov_.csv"
+    try:
+        _raw = load_and_process_data(csv_file_path)
+        _ts = _raw['timestamp'].dropna()
+        data_min = _ts.min().date() if not _ts.empty else datetime.now().date() - timedelta(days=365)
+        data_max = _ts.max().date() if not _ts.empty else datetime.now().date()
+    except Exception:
+        data_min, data_max = datetime.now().date() - timedelta(days=365), datetime.now().date()
     
-    # --- Predefined File Path ---
-    csv_file_path = "sentiment_18nov_.csv" 
-    # --- End Predefined File Path ---
+
 
     # Static list for customer types to ensure only Consigner/Operator are explicitly shown
     customer_types_for_filter = ['All', 'Consigner', 'Operator']
@@ -1184,11 +1156,11 @@ def main_app():
         
         st.markdown("---")
         st.header("🗓️ Date & Time Filters")
-        today = datetime.now().date()
-        default_start_date = today - timedelta(days=365)
-
-        start_date = st.date_input("Start Date", value=default_start_date, key="global_start_date")
-        end_date = st.date_input("End Date", value=today, key="global_end_date")
+        st.caption(f"📅 Data available: {data_min} → {data_max}")
+        start_date = st.date_input("Start Date", value=data_min, min_value=data_min, max_value=data_max, key="global_start_date")
+        end_date = st.date_input("End Date", value=data_max, min_value=data_min, max_value=data_max, key="global_end_date")
+        if start_date > end_date:
+            st.error("Start Date must be before End Date.")
 
         time_granularity = st.selectbox("Time Granularity", ["Daily", "Weekly", "Monthly"], key="global_time_granularity")
         
@@ -1232,7 +1204,7 @@ def main_app():
 
     try:
         with st.spinner(f"📊 Loading and processing your data from {csv_file_path}..."):
-            df = load_and_process_data("sentiment_25aug.csv")
+            df = load_and_process_data(csv_file_path)
             
             # Apply global date filter
             if 'timestamp' in df.columns and not df['timestamp'].isna().all():
@@ -1327,11 +1299,10 @@ def main_app():
                 st.write(f"Could not read the file or display its head due to an internal error: {inner_e}")
             st.write(f"Detailed error: {e}")
 
-    # Add creators' names at the very bottom
     st.markdown("""
-    <div style='text-align: center; margin-top: 50px; padding: 20px; background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%); border-radius: 10px;'>
-        <p style='color: #4a5568; font-size: 14px; margin: 0;'>🚀 Developed with ❤️ by <strong>Yash & Mohit</strong></p>
-        <p style='color: #718096; font-size: 12px; margin: 5px 0 0 0;'>Enhanced PulsePoint Dashboard v2.0</p>
+    <div class='footer'>
+        <p style='margin:0; font-size:14px;'>🚀 Developed with ❤️ by <strong style='color:#e2e8f0'>Yash &amp; Mohit</strong></p>
+        <p style='margin:5px 0 0 0; font-size:12px;'>PulsePoint Dashboard v3.0</p>
     </div>
     """, unsafe_allow_html=True)
 
